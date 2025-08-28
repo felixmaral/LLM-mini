@@ -1,0 +1,37 @@
+# Training hyperparameters
+seed: 1337
+
+device: auto            # auto | cpu | cuda
+compile: false          # set true if torch>=2.0 for speed
+
+# Data
+data_path: ./text8      # path to raw text8 file
+train_split: 0.99       # fraction for training
+block_size: 256         # context length (sequence length)
+
+# Model (small)
+vocab_size: 256         # byte-level tokenizer
+n_layer: 8
+n_head: 8
+n_embd: 512
+dropout: 0.1
+
+# Optimization
+batch_size: 32          # tokens per batch = batch * block_size
+grad_accum_steps: 4     # effective batch = batch_size * grad_accum_steps
+lr: 3.0e-4
+weight_decay: 0.1
+betas: [0.9, 0.95]
+max_steps: 100000       # or set max_tokens instead
+max_tokens: null        # e.g., 2_000_000_000 to stop by tokens
+warmup_steps: 2000
+min_lr: 3.0e-5
+
+# Logging & ckpt
+log_interval: 100
+ckpt_dir: ./checkpoints
+ckpt_interval: 2000
+save_last: true
+
+# Mixed precision
+amp: true
